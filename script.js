@@ -2,11 +2,6 @@
 (function() {
     'use strict';
 
-    // Theme management
-    const defaultTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const currentTheme = localStorage.getItem('theme') || defaultTheme;
-    document.documentElement.setAttribute('data-theme', currentTheme);
-
     // Toast notification system
     function showToast(message, type = 'info') {
         const toast = document.createElement('div');
@@ -32,40 +27,9 @@
         progressBar.style.width = scrolled + '%';
     });
 
-    // Back to top button
-    const backToTop = document.querySelector('.back-to-top');
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 300) {
-            backToTop.classList.add('visible');
-        } else {
-            backToTop.classList.remove('visible');
-        }
-    });
 
-    backToTop.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
 
-    // Theme toggle
-    const themeToggle = document.querySelector('.theme-toggle');
-    const themeIcon = themeToggle.querySelector('i');
 
-    function updateThemeIcon(theme) {
-        themeIcon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
-    }
-
-    updateThemeIcon(currentTheme);
-
-    themeToggle.addEventListener('click', () => {
-        const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme);
-        showToast(`Switched to ${newTheme} theme`);
-    });
 
     // Contact form handling
     const contactForm = document.getElementById('contact-form');
